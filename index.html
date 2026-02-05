@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Will You Be My Valentine?</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            background-color: #ffe4e1; /* Soft Pink */
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            overflow: hidden;
+        }
+
+        .container {
+            text-align: center;
+            background: white;
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+            max-width: 400px;
+            width: 90%;
+            transition: all 0.5s ease;
+        }
+
+        #main-gif {
+            width: 200px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+        }
+
+        h1 {
+            color: #d63384;
+            font-size: 24px;
+            margin-bottom: 30px;
+        }
+
+        .buttons {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            position: relative;
+            height: 50px;
+        }
+
+        button {
+            padding: 12px 25px;
+            font-size: 18px;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: transform 0.2s;
+        }
+
+        #yesBtn {
+            background-color: #ff4d6d;
+            color: white;
+            z-index: 1;
+        }
+
+        #yesBtn:hover {
+            transform: scale(1.1);
+            background-color: #ff758f;
+        }
+
+        #noBtn {
+            background-color: #f8f9fa;
+            color: #6c757d;
+            position: absolute;
+            left: 55%; /* Start slightly to the right */
+        }
+
+        /* Celebration Text Styling */
+        .hidden {
+            display: none;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container" id="content">
+        <div id="proposal-ui">
+            <img id="main-gif" src="https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExOHp4Zmt6bmx5bmZ6bmx5bmZ6bmx5bmZ6bmx5bmZ6bmx5bmZ6bmx5JmVwPXYxX2ludGVybmFsX2dpZl9ieV9pZCZjdD1z/v4aO4WR77E5526K4Xf/giphy.gif" alt="Cute Cat">
+            <h1 id="question">Nirali, will you be my Valentine?</h1>
+            <div class="buttons">
+                <button id="yesBtn">Yes</button>
+                <button id="noBtn">No</button>
+            </div>
+            <p style="color: #999; font-size: 12px; margin-top: 15px;">"No" seems a bit shy 😉</p>
+        </div>
+
+        <div id="success-ui" class="hidden">
+            <img id="success-gif" src="https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExNHYyMDR2YjR2YjR2YjR2YjR2YjR2YjR2YjR2YjR2YjR2YjR2JmVwPXYxX2ludGVybmFsX2dpZl9ieV9pZCZjdD1n/kyLYXonQpkUsmsLKM9/giphy.gif" alt="Celebration" style="width: 100%; border-radius: 10px;">
+            <h1 style="margin-top: 20px;">YAY! 🎇💖</h1>
+        </div>
+    </div>
+
+    <script>
+        const noBtn = document.getElementById('noBtn');
+        const yesBtn = document.getElementById('yesBtn');
+        const proposalUI = document.getElementById('proposal-ui');
+        const successUI = document.getElementById('success-ui');
+
+        // Function to move the "No" button
+        const moveButton = () => {
+            // Get random coordinates within the window
+            // Subtracting button dimensions to keep it within bounds
+            const x = Math.random() * (window.innerWidth - noBtn.offsetWidth);
+            const y = Math.random() * (window.innerHeight - noBtn.offsetHeight);
+            
+            noBtn.style.position = 'fixed';
+            noBtn.style.left = `${x}px`;
+            noBtn.style.top = `${y}px`;
+        };
+
+        // Move button on hover OR touch (for mobile)
+        noBtn.addEventListener('mouseover', moveButton);
+        noBtn.addEventListener('touchstart', (e) => {
+            e.preventDefault(); // Prevents clicking on mobile
+            moveButton();
+        });
+
+        // Handle "Yes" click
+        yesBtn.addEventListener('click', () => {
+            proposalUI.classList.add('hidden');
+            successUI.classList.remove('hidden');
+            
+            // Optional: You could add a confetti library here
+            console.log("She said yes!");
+        });
+    </script>
+</body>
+</html>
